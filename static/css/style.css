@@ -1,0 +1,23 @@
+/* Imports */
+
+@import url('https://fonts.googleapis.com/css2?family=Montenegrin+Gothic+One&display=swap');
+
+/* CSS Variables */
+
+:root {
+    --primary-colour: #A69F98;
+    --secondary-colour: #000000;
+    --background-colour: #F0F2EF;
+    --primary-font: "Montenegrin Gothic One", serif;
+}
+
+/* General styles */
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--background-colour);
+}
+
+p {
+    font-family: var(--primary-font);
+}

@@ -1,0 +1,50 @@
+/* Imports */
+
+@import url('https://fonts.googleapis.com/css2?family=Montenegrin+Gothic+One&display=swap');
+
+/* CSS Variables */
+
+:root {
+    --primary-colour: #A69F98;
+    --secondary-colour: #000000;
+    --background-colour: #F0F2EF;
+    --primary-font: "Montenegrin Gothic One", serif;
+}
+
+/* General styles */
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--background-colour);
+}
+
+.btn-black {
+    outline: var(--secondary-colour);
+}
+
+/* Navbar styles */
+
+#navbar {
+    background-color: var(--primary-colour) !important;
+}
+
+.logo {
+    height: 45px;
+}
+
+/* Footer styles */
+
+.footer {
+    background-color: var(--primary-colour);
+}
+
+.footer a {
+    color: var(--secondary-colour);
+    font-size: 15px;
+}
+
+/* Homepage styles */
+
+#botd img {
+    height: 300px;
+}

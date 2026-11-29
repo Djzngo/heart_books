@@ -19,7 +19,7 @@ from django.urls import path, include
 from books import views as index_views
 
 urlpatterns = [
-    path('', include("books.urls"), name="books-url"),
     path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),
+    path('', include("books.urls"), name="books-url"),
 ]

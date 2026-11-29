@@ -3,8 +3,27 @@
 {% load static %}
 
 <!-- Title tag -->
-{% block title %} Home {% endblock %}
+{% block title %} Home {% endblock title %}
 
 {% block content %}
+
+<div class="container-fluid">
+    <div class="row justify-content-center text-center">
+        <div class="col-12">
+            <h1>Heart Books</h1>
+        </div>
+    </div>
+    <div id="botd" class="row justify-content-center text-center">
+        <div class="col-12">
+            <h2>Latest Book</h2>
+            <h3>{{ book.title }}</h3>
+            <p>Author | {{ book.author }}</p>
+            <img
+            alt="book-cover-{{ book.title }}"
+            src="{{ book.image.url }}"
+            />
+        </div>
+    </div>
+</div>
 
 {% endblock content %}

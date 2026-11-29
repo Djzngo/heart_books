@@ -18,7 +18,11 @@ body {
     background-color: var(--background-colour);
 }
 
-/* Navbar */
+.btn-black {
+    outline: var(--secondary-colour);
+}
+
+/* Navbar styles */
 
 #navbar {
     background-color: var(--primary-colour) !important;
@@ -28,13 +32,19 @@ body {
     height: 45px;
 }
 
-/* Footer */
+/* Footer styles */
 
 .footer {
     background-color: var(--primary-colour);
 }
 
 .footer a {
-    color: #000000;
+    color: var(--secondary-colour);
     font-size: 15px;
+}
+
+/* Homepage styles */
+
+#botd img {
+    height: 300px;
 }

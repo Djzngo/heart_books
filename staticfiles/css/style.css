@@ -18,6 +18,23 @@ body {
     background-color: var(--background-colour);
 }
 
-p {
-    font-family: var(--primary-font);
+/* Navbar */
+
+#navbar {
+    background-color: var(--primary-colour) !important;
+}
+
+.logo {
+    height: 45px;
+}
+
+/* Footer */
+
+.footer {
+    background-color: var(--primary-colour);
+}
+
+.footer a {
+    color: #000000;
+    font-size: 15px;
 }

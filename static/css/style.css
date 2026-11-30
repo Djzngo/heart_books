@@ -92,6 +92,19 @@ body {
     max-height: 250px;
 }
 
+.book-list-link {
+    cursor: pointer;
+    transition-duration: 0.4s;
+}
+
+.book-list-link:hover {
+    box-shadow: 10px 15px 25px 1px grey;
+}
+
+.book-list-link:active {
+    transform: translateY(4px);
+}
+
 /* Book details styles */
 
 .btn-exit {

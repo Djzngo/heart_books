@@ -1,0 +1,93 @@
+/* Imports */
+
+@import url('https://fonts.googleapis.com/css2?family=Montenegrin+Gothic+One&display=swap');
+
+/* CSS Variables */
+
+:root {
+    --primary-color: #A69F98;
+    --secondary-color: #000000;
+    --accent-color: #251605;
+    --background-color: #F0F2EF;
+    --primary-font: "Montenegrin Gothic One", serif;
+}
+
+/* General styles */
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+}
+
+.btn-black {
+    border: 1.5px solid;
+    border-color: var(--secondary-color);
+}
+
+.accent {
+    background-color: var(--accent-color);
+    color: var(--background-color)
+}
+
+.card {
+    background-color: var(--primary-color);
+}
+
+/* Navbar styles */
+
+#navbar {
+    background-color: var(--primary-color) !important;
+}
+
+.logo {
+    height: 45px;
+}
+
+/* Footer styles */
+
+.footer {
+    background-color: var(--primary-color);
+}
+
+.footer a {
+    color: var(--secondary-color);
+    font-size: 15px;
+}
+
+/* Homepage styles */
+
+.hb-title {
+    letter-spacing: 25%;
+}
+
+#botd img {
+    max-height: 300px;
+}
+
+#botd a {
+    color: var(--secondary-color);
+}
+
+.botd-card {
+    background-color: var(--primary-color);
+    width: 50%;
+}
+
+.botd-top {
+    margin-top: 110px;
+}
+
+/* Book List styles */
+
+.book-list-card {
+    margin: 10px 0px;
+}
+
+.book-list-card p {
+    font-size: 15px;
+}
+
+.book-list-card img {
+    max-height: 250px;
+}

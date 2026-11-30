@@ -1,5 +1,7 @@
 {% load static %}
 
+{% load account %}
+
 {% url 'home' as home_url %}
 
 {% url 'library' as library_url %}
@@ -38,6 +40,7 @@
                     class="logo"
                     />
                 </a>
+                <h1 class="hb-title">Heart Books</h1>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="fa-solid fa-bars-staggered"></span>
                 </button>
@@ -49,6 +52,7 @@
                     <li class="nav-item">
                     <a class="nav-link {% if request.path == library_url %}active{% endif %}" href="{% url 'library' %}">Library</a>
                     </li>
+                    <!-- If user is signed in logout button shows. Else Login/Register buttons show -->
                     {% if user.is_authenticated %}
                     <li class="nav-item">
                         <a class="nav-link {% if request.path == logout_url %}active{% endif %}" aria-current="page" href="{% url 'account_logout' %}">Logout</a>
@@ -65,18 +69,32 @@
                 </ul>
                 <form class="d-flex" role="search">
                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-                    <button class="btn btn-outline-success" type="submit">Search</button>
+                    <button class="btn btn-black" type="submit">Search</button>
                 </form>
                 </div>
             </div>
         </nav>
+        <!-- Displays username when signed in -->
+        <div class="container-fluid text-end accent">
+            <p class="">
+                Logged in as:
+                {% if user.is_authenticated %}
+                    {{ user }}
+                {% else %}
+                    Visitor
+                {% endif %}
+                </p>
+        </div>
     </header>
     <main>
-    {% block content %}
-    
-    {% endblock %}
+        {% block content %}
+        
+        {% endblock %}
     </main>
-    <footer id="footer" class="mt-auto footer">
+    <footer id="footer" class="footer mt-auto">
+        <div class="container-fluid text-end accent">
+            <p class="">V1.0</p>
+        </div>
         <div class="container">
             <div class="row justify-content-evenly text-center mb-2 mt-2">
                 <div class="mb-1 mb-lg-0 col-12 col-lg-4">

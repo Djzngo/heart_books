@@ -5,9 +5,10 @@
 /* CSS Variables */
 
 :root {
-    --primary-colour: #A69F98;
-    --secondary-colour: #000000;
-    --background-colour: #F0F2EF;
+    --primary-color: #A69F98;
+    --secondary-color: #000000;
+    --accent-color: #251605;
+    --background-color: #F0F2EF;
     --primary-font: "Montenegrin Gothic One", serif;
 }
 
@@ -15,17 +16,28 @@
 
 body {
     font-family: var(--primary-font);
-    background-color: var(--background-colour);
+    background-color: var(--background-color);
+    color: var(--secondary-color);
 }
 
 .btn-black {
-    outline: var(--secondary-colour);
+    border: 1.5px solid;
+    border-color: var(--secondary-color);
+}
+
+.accent {
+    background-color: var(--accent-color);
+    color: var(--background-color)
+}
+
+.card {
+    background-color: var(--primary-color);
 }
 
 /* Navbar styles */
 
 #navbar {
-    background-color: var(--primary-colour) !important;
+    background-color: var(--primary-color) !important;
 }
 
 .logo {
@@ -35,16 +47,47 @@ body {
 /* Footer styles */
 
 .footer {
-    background-color: var(--primary-colour);
+    background-color: var(--primary-color);
 }
 
 .footer a {
-    color: var(--secondary-colour);
+    color: var(--secondary-color);
     font-size: 15px;
 }
 
 /* Homepage styles */
 
+.hb-title {
+    letter-spacing: 25%;
+}
+
 #botd img {
-    height: 300px;
+    max-height: 300px;
+}
+
+#botd a {
+    color: var(--secondary-color);
+}
+
+.botd-card {
+    background-color: var(--primary-color);
+    width: 50%;
+}
+
+.botd-top {
+    margin-top: 110px;
+}
+
+/* Book List styles */
+
+.book-list-card {
+    margin: 10px 0px;
+}
+
+.book-list-card p {
+    font-size: 15px;
+}
+
+.book-list-card img {
+    max-height: 250px;
 }

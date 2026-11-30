@@ -8,8 +8,20 @@
 
 {% block content %}
     
-<div class="container">
-    
+<div class="container-fluid">
+    <div class="row">
+        {% for book in object_list %}
+        <div class="col-6 col-lg-3 book-list-card">
+            <p>Title | {{ book.title }}</p>
+            <p>Author | {{ book.author }}</p>
+            <img
+            alt="book-cover-{{book.title}}"
+            src="{{ book.image.url }}"
+            />
+            <p>Published | {{ book.published }}</p>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 
 {% endblock content %}

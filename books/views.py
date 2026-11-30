@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views import generic
 from .models import Book, Comment, Rating
 
@@ -8,12 +8,19 @@ class BookList(generic.ListView):
     
     queryset = Book.objects.all()
     template_name = "books/books_list.html"
-    paginate_by = 10
+    paginate_by = 8
     
     
 def book_of_the_day(request):
+    """
+    Display latest book approved :model: `books.Book`
     
-    book = Book.objects.order_by('-id').first()
+    **Template**
+    
+    :template:`books/index.html`:
+    """
+    
+    book = Book.objects.order_by('-id').filter(approved=1).first()
     
     return render(
         request,

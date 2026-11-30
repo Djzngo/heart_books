@@ -7,21 +7,22 @@
 
 {% block content %}
 
-<div class="container-fluid">
-    <div class="row justify-content-center text-center">
-        <div class="col-12">
-            <h1>Heart Books</h1>
-        </div>
-    </div>
-    <div id="botd" class="row justify-content-center text-center">
-        <div class="col-12">
-            <h2>Latest Book</h2>
-            <h3>{{ book.title }}</h3>
-            <p>Author | {{ book.author }}</p>
-            <img
+<div class="container-fluid text-center botd-top">
+    <div id="botd" class="row justify-content-center">
+        <div class="col-12 mb-2">
+            <h2>Title | {{ book.title }}</h2>
+            <h3>Author | {{ book.author }}</h3>
+            <img 
             alt="book-cover-{{ book.title }}"
             src="{{ book.image.url }}"
             />
+            <p>Published | {{ book.published }}</p>          
+        </div>
+        <div class="col-12 mb-4">
+            <a class="btn btn-black" href="">View</a>
+        </div>
+        <div class="col-12">
+            <a class="btn btn-black" href="{% url 'library' %}">Library</a>
         </div>
     </div>
 </div>

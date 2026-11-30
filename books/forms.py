@@ -1,0 +1,21 @@
+from django import forms
+from .models import Comment, Rating
+
+class CommentForm(forms.ModelForm):
+    """
+    Form class for user to comment on books available in library.
+    """
+    
+    class Meta:
+        model = Comment
+        fields = ('body',)
+
+class RatingForm(forms.ModelForm):
+    """
+    Form class for user to submit their rating of a book available in library.
+    """
+    
+    class Meta:
+        model = Rating
+        fields = ('rating',)
+    

@@ -19,7 +19,7 @@
             <p>Published | {{ book.published }}</p>          
         </div>
         <div class="col-12 mb-4">
-            <a class="btn btn-black" href="">View</a>
+            <a class="btn btn-black" href="{% url 'book_details' book.slug %}">View</a>
         </div>
         <div class="col-12">
             <a class="btn btn-black" href="{% url 'library' %}">Library</a>

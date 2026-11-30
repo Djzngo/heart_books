@@ -92,6 +92,23 @@ body {
     max-height: 250px;
 }
 
+/* Book details styles */
+
+.btn-exit {
+    width: 15%;
+    margin: 10px 25px;
+}
+
+#bookView img {
+    height: 500px;
+    margin: 10px 35px
+}
+
+#bookView h2 {
+    margin-top: 20px;
+    text-decoration: underline;
+}
+
 /* Login page styles */
 
 .form-control {

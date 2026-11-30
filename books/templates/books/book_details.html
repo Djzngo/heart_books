@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+    <div id="bookView" class="container-fluid">
+        <div class="row justify-content-end">
+            <!-- Takes user back to library page when inside book_detail view -->
+            <a class="btn btn-black btn-exit" href="{% url 'library' %}">
+                Exit
+            </a>
+        </div>
+        <div class="row text-center">
+            <div class="col-12">
+                <h1>{{ book.title }} | {{ book.author }}</h1>
+            </div>
+        </div>
+        <div class="row text-center">
+            <div class="col-12">
+                <p>{{ book.published }}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4">
+                <img 
+                alt="book-cover-{{ book.title }}"
+                src="{{ book.image.url }}"
+                />
+            </div>
+            <!-- Count for ratings -->
+            <div class="col-lg-4 text-center text-lg-start">
+                <h2>Ratings</h2>
+                <!-- 1 Star -->
+                <strong>
+                    <i class="fa-solid fa-star"></i>
+                    {{ rating_wot_count }}
+                </strong>
+                <br>
+                <!-- 2 Star -->
+                <strong>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    {{ rating_ng_count }}
+                </strong>
+                <br>
+                <!-- 3 Star -->
+                <strong>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    {{ rating_mid_count }}
+                </strong>
+                <br>
+                <!-- 4 Star -->
+                <strong>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    {{ rating_pg_count }}
+                </strong>
+                <br>
+                <!-- 5 Star -->
+                <strong>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    {{ rating_ur_count }}
+                </strong>
+                <br>
+                <!-- Total -->
+                <strong>
+                    <i class="fa-solid fa-equals"></i>
+                    {{ rating_total_count }}
+                </strong>
+                <br>
+                <!-- Average -->
+                <strong>
+                    <i class="fa-solid fa-slash"></i>
+                    {{ rating_average }}
+                </strong>
+            </div>
+            <!-- Count for comments -->
+            <div class="col-lg-4 text-center text-lg-start">
+                <h2>Comments</h2>
+                <strong>
+                    <i class="fa-solid fa-comment"></i>
+                    {{ comment_count }}
+                </strong>
+                <hr/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-2">
+                
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+    

@@ -47,9 +47,9 @@ class Rating(models.Model):
         class RATING(models.IntegerChoices):
             WASTEOFTIME = 1
             NOTGREAT = 2
-            OK = 3
+            MID = 3
             PRETTYGOOD = 4
-            AWESOME = 5
+            UNREAL = 5
             
         rating = models.IntegerField(choices=RATING, default=1)
         book = models.ForeignKey(

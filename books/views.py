@@ -57,11 +57,11 @@ def book_details(request, slug):
     
     #Rating counter
     rating_total_count = Rating.objects.filter(book=book).count()
-    rating_wot_count = Rating.objects.filter(rating=1).count()
-    rating_ng_count = Rating.objects.filter(rating=2).count()
-    rating_mid_count = Rating.objects.filter(rating=3).count()
-    rating_pg_count = Rating.objects.filter(rating=4).count()
-    rating_ur_count = Rating.objects.filter(rating=5).count()
+    rating_wot_count = Rating.objects.filter(rating=1, book=book).count()
+    rating_ng_count = Rating.objects.filter(rating=2, book=book).count()
+    rating_mid_count = Rating.objects.filter(rating=3, book=book).count()
+    rating_pg_count = Rating.objects.filter(rating=4, book=book).count()
+    rating_ur_count = Rating.objects.filter(rating=5, book=book).count()
     rating_average = rating_total_count / 5
     
     if request.method == "POST":

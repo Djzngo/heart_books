@@ -91,3 +91,9 @@ body {
 .book-list-card img {
     max-height: 250px;
 }
+
+/* Login page styles */
+
+.form-control {
+    width: 50%;
+}

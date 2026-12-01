@@ -12,14 +12,14 @@
         <div class="col-12 mb-2">
             <h2>Title | {{ book.title }}</h2>
             <h3>Author | {{ book.author }}</h3>
-            <img 
-            alt="book-cover-{{ book.title }}"
-            src="{{ book.image.url }}"
-            />
+            <a href="{% url 'book_details' book.slug %}">
+                <img
+                class="book-list-link"
+                alt="book-cover-{{book.title}}"
+                src="{{ book.image.url }}"
+                />
+            </a>
             <p>Published | {{ book.published }}</p>          
-        </div>
-        <div class="col-12 mb-4">
-            <a class="btn btn-black" href="{% url 'book_details' book.slug %}">View</a>
         </div>
         <div class="col-12">
             <a class="btn btn-black" href="{% url 'library' %}">Library</a>

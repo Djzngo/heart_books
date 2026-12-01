@@ -75,13 +75,13 @@ body {
 }
 
 .botd-top {
-    margin-top: 110px;
+    margin: 10% 0%;
 }
 
 /* Book List styles */
 
 .book-list-card {
-    margin: 10px 0px;
+    margin: 2% 2%;
 }
 
 .book-list-card p {
@@ -120,6 +120,10 @@ body {
 #bookView h2 {
     margin-top: 20px;
     text-decoration: underline;
+}
+
+.ratings {
+    margin: 0px 20px;
 }
 
 /* Login page styles */

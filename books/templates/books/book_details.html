@@ -21,13 +21,15 @@
                 <p>{{ book.published }}</p>
             </div>
         </div>
-        <div class="row">
+        <div class="row justify-content-center">
             <div class="col-lg-4">
                 <img 
                 alt="book-cover-{{ book.title }}"
                 src="{{ book.image.url }}"
                 />
             </div>
+        </div>
+        <div class="row justify-content-evenly mt-5 mb-5">
             <!-- Count for ratings -->
             <div class="col-lg-4 text-center text-lg-start">
                 <h2>Ratings</h2>

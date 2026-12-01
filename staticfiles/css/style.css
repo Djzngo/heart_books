@@ -1,6 +1,6 @@
 /* Imports */
 
-@import url('https://fonts.googleapis.com/css2?family=Montenegrin+Gothic+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
 /* CSS Variables */
 
@@ -9,7 +9,7 @@
     --secondary-color: #000000;
     --accent-color: #251605;
     --background-color: #F0F2EF;
-    --primary-font: "Montenegrin Gothic One", serif;
+    --primary-font: "Cinzel", serif;
 }
 
 /* General styles */

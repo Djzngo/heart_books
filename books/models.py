@@ -6,6 +6,8 @@ from cloudinary.models import CloudinaryField
 
 class Book(models.Model):
     
+    custom_author = "Deleted User"
+    
     title = models.CharField(max_length=50, unique=False)
     slug = models.SlugField(max_length=50, unique=True, default="", blank=False)
     author = models.CharField(max_length=50, unique=False)

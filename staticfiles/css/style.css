@@ -73,7 +73,7 @@ body {
 }
 
 #botd img {
-    max-height: 300px;
+    max-height: 35vh;
 }
 
 #botd a {
@@ -86,7 +86,7 @@ body {
 }
 
 .botd-top {
-    margin: 10% 0%;
+    margin: 8vh 0vh;
 }
 
 /* Book List styles */
@@ -100,12 +100,12 @@ body {
 }
 
 .book-list-card img {
-    max-height: 250px;
+    max-height: 25vh;
 }
 
 .book-list-link {
     cursor: pointer;
-    transition-duration: 0.4s;
+    transition-duration: 0.8s;
 }
 
 .book-list-link:hover {
@@ -113,7 +113,7 @@ body {
 }
 
 .book-list-link:active {
-    transform: translateY(4px);
+    transform: translateY(8px);
 }
 
 /* Book details styles */
@@ -124,7 +124,7 @@ body {
 }
 
 #bookView img {
-    height: 500px;
+    height: 50vh;
     margin: 10px 35px
 }
 
@@ -141,4 +141,12 @@ body {
 
 .form-control {
     width: 50%;
+}
+
+/* Extra small screens below 576px */
+
+@media screen and (max-width: 576px) {
+    #bookView img {
+        height: 35vh;
+    }
 }

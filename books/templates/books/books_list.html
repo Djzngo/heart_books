@@ -15,11 +15,19 @@
             <p>Title | {{ book.title }}</p>
             <p>Author | {{ book.author }}</p>
             <a href="{% url 'book_details' book.slug %}">
-                <img
+                {% if "placeholder" in book.image.url %}
+                <img 
+                alt="book-cover-{{ book.title }}"
+                src="{% static 'images/default.webp' %}"
                 class="book-list-link"
-                alt="book-cover-{{book.title}}"
+                />    
+                {% else %}
+                <img 
+                alt="book-cover-{{ book.title }}"
                 src="{{ book.image.url }}"
+                class="book-list-link"
                 />
+                {% endif %}
             </a>
             <p>Published | {{ book.published }}</p>
         </div>

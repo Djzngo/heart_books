@@ -46,9 +46,15 @@ INSTALLED_APPS = [
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
+    "crispy_forms",
+    "crispy_bootstrap4",
     'cloudinary',
     'books'
 ]
+
+# crispy-forms template pack
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+CRISPY_TEMPLATE_PACK = "bootstrap4"
 
 SITE_ID = 1
 LOGIN_REDIRECT_URL = '/'

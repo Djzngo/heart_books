@@ -1,5 +1,5 @@
 from django import forms
-from .models import Comment, Rating
+from .models import Comment, Rating, Book
 
 class CommentForm(forms.ModelForm):
     """
@@ -18,4 +18,12 @@ class RatingForm(forms.ModelForm):
     class Meta:
         model = Rating
         fields = ('rating',)
-    
+        
+        
+class SubmitBookForm(forms.ModelForm):
+    """
+    Form class for user to submit books to library for approval.
+    """
+    class Meta:
+        model = Book
+        fields = ('title', 'author',)

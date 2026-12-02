@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% load crispy_forms_tags %}
+
+{% url 'account_login' as login_url %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row justify-content-center mt-3">
+        <div class="col-12">
+            <h1>Book submission</h1>
+            <p>Please provide a author, title, and publish date(optional).<br> This will then be updated by the admin, and approved.</p>
+        </div>
+        
+        {% if user.is_authenticated %}
+        <div class="col-12">
+            <p>Posting as: {{ user.username }}</p>
+            <form id="bookSubmitForm" method="POST" class="">
+                {{ book_submit_form | crispy }} {% csrf_token %}
+                <button id="submitButton" type="submit" class="btn btn-black mt-4">
+                    Submit
+                </button>
+            </form>    
+        </div>
+        <div class="col-12">
+            
+            {% if not book.approved == user %}
+                {% for book in book_list  %}
+                    <p>Title | {{ book.title }}</p>
+                    <p>Author | {{ book.author }}</p>
+                {% endfor %}
+            {% endif %}
+
+            {% for book in book_list %}
+                {{book.title}}
+            {% endfor %}
+        </div>
+        {% else %}
+        <a href="{{ login_url }}">Log in to submit a book</a>
+        {% endif %}
+            
+    </div>
+</div>
+    
+{% endblock content %}
+    

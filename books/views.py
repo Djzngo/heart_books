@@ -3,15 +3,15 @@ from django.contrib import messages
 from django.http import HttpResponseRedirect
 from django.views import generic
 from .models import Book, Comment, Rating
-from .forms import CommentForm
+from .forms import CommentForm, RatingForm, SubmitBookForm
 
 # Create your views here.
 
 class BookList(generic.ListView):
     
-    queryset = Book.objects.all()
+    queryset = Book.objects.all().filter(approved=1)
     template_name = "books/books_list.html"
-    paginate_by = 8
+    paginate_by = 10
     
     
 def book_of_the_day(request):
@@ -40,7 +40,7 @@ def book_details(request, slug):
     
     **Context**
     
-    ``post``
+    ``book``
         An instance of :model: `books.Book`.
     ``comments``
     ``ratings``
@@ -96,3 +96,39 @@ def book_details(request, slug):
         },
     )
     
+    
+def book_submission(request):
+    """
+    Allows for submission of individual book :model: books.Book
+    
+    **Context**
+    
+    ``book``
+        An instance of of :model: books.Book
+        
+    **Template**
+    
+    :Template:`books/submit_book.html`:
+    """
+    
+    if request.method == "POST":
+        book_form = SubmitBookForm(data=request.POST)
+        if book_form.is_valid():
+            book = book_form.save(commit=False)
+            book.added_by = request.user
+            book.save()
+            messages.add_message(
+                request, messages.SUCCESS,
+                "Book has been submitted, and is now awaiting approval"
+            )
+            
+    
+    book_submit_form = SubmitBookForm()
+    
+    return render(
+        request,
+        "books/submit_book.html",
+        {
+            "book_submit_form": book_submit_form,
+        }
+    )

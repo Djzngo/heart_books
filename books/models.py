@@ -1,20 +1,22 @@
 from django.db import models
 from django.contrib.auth.models import User
 from cloudinary.models import CloudinaryField
+from autoslug import AutoSlugField
 
 # Create your models here.
 
 class Book(models.Model):
     
-    custom_author = "Deleted User"
-    
-    title = models.CharField(max_length=50, unique=False)
-    slug = models.SlugField(max_length=50, unique=True, default="", blank=False)
-    author = models.CharField(max_length=50, unique=False)
+    title = models.CharField(max_length=100, unique=False, blank=False)
+    author = models.CharField(max_length=50, unique=False, blank=False)
+    slug = AutoSlugField(populate_from='title', unique_with='author')
     image = CloudinaryField('image', default="placeholder")
-    published = models.DateField(blank=True)
+    published = models.DateField(blank=True, null=True)
     approved = models.BooleanField(default=False)
     added_on = models.DateTimeField(auto_now=True)
+    added_by = models.ForeignKey(
+        User, default=1, on_delete=models.SET_DEFAULT
+    )
     
     class Meta:
         ordering = ["-added_on"]

@@ -26,17 +26,19 @@
             </form>    
         </div>
         <div class="col-12">
-            
-            {% if not book.approved == user %}
-                {% for book in book_list  %}
-                    <p>Title | {{ book.title }}</p>
-                    <p>Author | {{ book.author }}</p>
-                {% endfor %}
-            {% endif %}
+            <!-- Confirmation message on submission -->
+            {% if messages %}
 
-            {% for book in book_list %}
-                {{book.title}}
-            {% endfor %}
+                {% for message in messages  %}
+                    <br>
+                    <p style="color: red;">
+                        {{message}}
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+                
         </div>
         {% else %}
         <a href="{{ login_url }}">Log in to submit a book</a>

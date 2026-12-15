@@ -9,9 +9,12 @@
 
 <div class="container-fluid text-center botd-top">
     <div id="botd" class="row justify-content-center">
+        <div class="col-12">
+            <h1 class="latest-title">Latest Added Book</h1>
+        </div>
         <div class="col-12 mb-2">
-            <h2>Title | {{ book.title }}</h2>
-            <h3>Author | {{ book.author }}</h3>
+            <h2>{{ book.title }}</h2>
+            <h3>{{ book.author }}</h3>
             <a href="{% url 'book_details' book.slug %}">
                 {% if "placeholder" in book.image.url %}
                 <img 

@@ -38,13 +38,6 @@ body {
     background-color: var(--primary-color);
 }
 
-/* Error styles */
-
-.errorlist {
-    color: red;
-    text-transform: uppercase;
-}
-
 /* Navbar styles */
 
 #navbar {
@@ -78,11 +71,6 @@ body {
 
 #botd a {
     color: var(--secondary-color);
-}
-
-.botd-card {
-    background-color: var(--primary-color);
-    width: 50%;
 }
 
 .botd-top {

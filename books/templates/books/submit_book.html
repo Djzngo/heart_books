@@ -6,13 +6,15 @@
 
 {% url 'account_login' as login_url %}
 
+{% url 'home' as home_url %}
+
 {% block content %}
 
 <div class="container-fluid">
     <div class="row justify-content-center mt-3">
         <div class="col-12">
             <h1>Book submission</h1>
-            <p>Please provide a author, title, and publish date(optional).<br> This will then be updated by the admin, and approved.</p>
+            <p>Please provide a author, and title.<br> This will then be updated by the admin, and  approved.</p>
         </div>
         
         {% if user.is_authenticated %}
@@ -25,20 +27,15 @@
                 </button>
             </form>    
         </div>
-        <div class="col-12">
+        <div class="col-12 mt-3">
             <!-- Confirmation message on submission -->
             {% if messages %}
-
-                {% for message in messages  %}
-                    <br>
-                    <p style="color: red;">
-                        {{message}}
-                    </p>
-
-                {% endfor %}
-
-            {% endif %}
-                
+                <ul class="messages">
+                    {% for message in messages %}
+                    <li {% if message.tags %} class="errorlist" {% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %} 
         </div>
         {% else %}
         <a href="{{ login_url }}">Log in to submit a book</a>

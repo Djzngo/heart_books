@@ -38,6 +38,16 @@ body {
     background-color: var(--primary-color);
 }
 
+/* Allauth error message styles */
+.errorlist {
+    color: red;
+    text-transform: uppercase;
+}
+
+.messages {
+    list-style-type: none;
+}
+
 /* Navbar styles */
 
 #navbar {

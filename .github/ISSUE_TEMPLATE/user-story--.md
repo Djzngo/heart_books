@@ -1,7 +1,7 @@
 ---
 name: 'User Story: '
 about: User story template for feature implementation
-title: ''
+title: 'User Story - '
 labels: ''
 assignees: ''
 

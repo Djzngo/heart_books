@@ -9,7 +9,7 @@ class Book(models.Model):
     
     title = models.CharField(max_length=100, unique=False, blank=False)
     author = models.CharField(max_length=50, unique=False, blank=False)
-    slug = AutoSlugField(populate_from='title', unique_with='author')
+    slug = AutoSlugField(populate_from='title', unique_with='published')
     image = CloudinaryField('image', default="placeholder")
     published = models.DateField(blank=True, null=True)
     approved = models.BooleanField(default=False)

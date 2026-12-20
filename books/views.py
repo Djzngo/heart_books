@@ -68,13 +68,15 @@ def book_details(request, slug):
         comment_form = CommentForm(data=request.POST)
         if comment_form.is_valid():
             comment = comment_form.save(commit=False)
-            comment.author = request.user
-            comment.post = post
+            comment.user = request.user
+            comment.book = book
             comment.save()
             messages.add_message(
                 request, messages.SUCCESS,
                 'Comment submitted and awaiting approval'
             )
+            # Redirects user to thank you page to avoid repetitive submissions
+            return HttpResponseRedirect('/')
             
     comment_form = CommentForm()
     
@@ -121,6 +123,8 @@ def book_submission(request):
                 request, messages.SUCCESS,
                 "Book has been submitted, and is now awaiting approval"
             )
+            # Redirects user to thank you page to avoid repetitive submissions
+            return HttpResponseRedirect('/')
             
     
     book_submit_form = SubmitBookForm()

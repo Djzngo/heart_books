@@ -21,7 +21,7 @@ body {
 }
 
 .btn-black {
-    border: 1.5px solid;
+    border: 2px solid;
     border-color: var(--secondary-color);
 }
 
@@ -135,16 +135,24 @@ body {
     margin: 0px 20px;
 }
 
-/* Login page styles */
+/* Comment section styles */
 
-.form-control {
-    width: 50%;
-}
+.comment-pending {
+    opacity: 50%;
+    color: red;
 
-/* Extra small screens below 576px */
+    .comment-form {}
 
-@media screen and (max-width: 576px) {
-    #bookView img {
-        height: 35vh;
+    /* Login page styles */
+
+    .form-control {
+        width: 50%;
     }
-}
+
+    /* Extra small screens below 576px */
+
+    @media screen and (max-width: 576px) {
+        #bookView img {
+            height: 35vh;
+        }
+    }

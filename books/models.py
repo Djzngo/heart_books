@@ -41,7 +41,7 @@ class Comment(models.Model):
         ordering = ["-created_on"]
     
     def __str__(self):
-         return f"{self.book}"
+         return f"{self.book} | Comment: {self.body}"
     
     
 class Rating(models.Model):

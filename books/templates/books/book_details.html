@@ -109,8 +109,8 @@
                 </strong>
                 <hr/>
                 <!-- Create comment form -->
-                <button class="btn btn-black mt-4" type="button" data-bs-toggle="collapse" data-bs-target="#commentSection">
-                    Comment <i class="fa-solid fa-square-plus"></i>
+                <button id="btnPostCollapse" class="btn btn-black mt-4" type="button" data-bs-toggle="collapse" data-bs-target="#commentSection">
+                    Post a Comment <i class="fa-solid fa-square-plus"></i>
                 </button>
                 <div class="card-body collapse" id="commentSection">
                     {% if user.is_authenticated %}
@@ -119,14 +119,14 @@
                     <form id="commentForm" method="POST" class="mt-2 comment-form">
                         {{ comment_form | crispy }} {% csrf_token %}
                         <button id="submitButton" type="submit" class="btn btn-black mt-4">
-                            Submit
+                            Post
                         </button>
                     </form>
                     {% else %}
                     <p>Log in/Register <a href="{{ login_url }}" aria-label="login/register link">here</a> to leave a comment</p>
                     {% endif %}
                 </div>
-                <!-- Displaying comments -->
+                <!-- Displaying omments -->
                 <div class="card-body">
                     <!-- Loops through comments table for approved comments to display -->
                     {% for comment in comments %}
@@ -136,7 +136,7 @@
                                 {{ comment.user }} <i class="fa-solid fa-user"></i>
                             </p>
                         </div>
-                        <div>
+                        <div id="comment{{ comment.id }}">
                             {{ comment.body | linebreaks}}
                         </div>
                         <div>
@@ -146,10 +146,26 @@
                         {% if not comment.approved and comment.user == user %}
                             <p class="comment-pending">This comment is awaiting approval <i class="fa-solid fa-clock"></i></p>
                         {% endif %}
+                        
+                        {% if user.is_authenticated and comment.user == user %}
+                            <button class="btn btn-edit" comment_id="{{ comment.id }}">
+                                Edit
+                            </button>
+                            <button class="btn btn-delete" comment_id="{{ comment.id }}">
+                                Delete
+                            </button>
+                        {% endif %}
+                            
                     {% endfor %}
                 </div>
+                <!-- Delete comment modal -->
             </div>
         </div>
     </div>
 {% endblock content %}
+
+{% block extras %}
+    <script src="{% static 'js/comments.js' %}"></script>
+{% endblock extras %}
+    
     

@@ -75,8 +75,8 @@ def book_details(request, slug):
                 request, messages.SUCCESS,
                 'Comment submitted and awaiting approval'
             )
-            # Redirects user to thank you page to avoid repetitive submissions
-            return HttpResponseRedirect('/')
+            # Redirects user to current page to avoid repetitive submissions
+            return HttpResponseRedirect(reverse('book_details', args=[slug]))
             
     comment_form = CommentForm()
     
@@ -119,12 +119,9 @@ def book_submission(request):
             book = book_form.save(commit=False)
             book.added_by = request.user
             book.save()
-            messages.add_message(
-                request, messages.SUCCESS,
-                "Book has been submitted, and is now awaiting approval"
-            )
-            # Redirects user to thank you page to avoid repetitive submissions
-            return HttpResponseRedirect('/')
+            messages.add_message(request, messages.SUCCESS, "Book has been submitted, and is now awaiting approval")
+            # Redirects user to current page to avoid repetitive submissions
+            return HttpResponseRedirect(reverse('submit'))
             
     
     book_submit_form = SubmitBookForm()
@@ -136,3 +133,26 @@ def book_submission(request):
             "book_submit_form": book_submit_form,
         }
     )
+    
+def comment_edit(request, slug, comment_id):
+    """
+    View to edit comments.
+    Submitted edited comments turns approved = False
+    """
+    if request.method == "POST":
+
+        queryset = Book.objects.filter(approved=1)
+        book = get_object_or_404(queryset, slug=slug)
+        comment = get_object_or_404(Comment, pk=comment_id)
+        comment_form = CommentForm(data=request.POST, instance=comment)
+
+        if comment_form.is_valid() and comment.user == request.user:
+            comment = comment_form.save(commit=False)
+            comment.book = book
+            comment.approved = False
+            comment.save()
+            messages.add_message(request, messages.SUCCESS, 'Comment Updated!')
+        else:
+            messages.add_message(request, messages.ERROR, 'Error updating comment!')
+
+    return HttpResponseRedirect(reverse('book_details', args=[slug]))

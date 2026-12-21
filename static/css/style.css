@@ -140,19 +140,35 @@ body {
 .comment-pending {
     opacity: 50%;
     color: red;
+}
 
-    .comment-form {}
+.btn-edit {
+    background-color: orange;
+}
 
-    /* Login page styles */
+.btn-edit:hover {
+    border: 1px solid orange;
+}
 
-    .form-control {
-        width: 50%;
+.btn-delete {
+    background-color: darkred;
+    color: white;
+}
+
+.btn-delete:hover {
+    border: 1px solid darkred;
+}
+
+/* Login page styles */
+
+.form-control {
+    width: 50%;
+}
+
+/* Extra small screens below 576px */
+
+@media screen and (max-width: 576px) {
+    #bookView img {
+        height: 35vh;
     }
-
-    /* Extra small screens below 576px */
-
-    @media screen and (max-width: 576px) {
-        #bookView img {
-            height: 35vh;
-        }
-    }
+}

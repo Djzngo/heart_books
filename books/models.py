@@ -36,7 +36,7 @@ class Comment(models.Model):
     body = models.TextField(max_length=200, blank=False)
     approved = models.BooleanField(default=False)
     created_on = models.DateTimeField(auto_now_add=True)
-    
+    updated_on = models.DateTimeField(auto_now=True)
     class Meta:
         ordering = ["-created_on"]
     
@@ -49,11 +49,11 @@ class Rating(models.Model):
     
     # String choices which equal a value integer to calculate 'mean' rating
         class RATING(models.IntegerChoices):
-            WASTEOFTIME = 1
-            NOTGREAT = 2
-            MID = 3
-            PRETTYGOOD = 4
-            UNREAL = 5
+            ONE = 1
+            TWO = 2
+            THREE = 3
+            FOUR = 4
+            FIVE = 5
             
         rating = models.IntegerField(choices=RATING, default=1)
         book = models.ForeignKey(

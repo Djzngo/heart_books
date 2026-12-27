@@ -52,18 +52,20 @@ def book_details(request, slug):
     
     queryset = Book.objects.filter(approved=1)
     book = get_object_or_404(queryset, slug=slug)
-    comments = book.comments.all().order_by("created_on")
+    comments = book.comments.all().order_by("-updated_on")
     comment_count = book.comments.filter(approved=True).count()
     
     #Rating counter
+    ratings = Rating.objects.all().order_by("-rated_on").first()
     rating_total_count = Rating.objects.filter(book=book).count()
     rating_wot_count = Rating.objects.filter(rating=1, book=book).count()
     rating_ng_count = Rating.objects.filter(rating=2, book=book).count()
     rating_mid_count = Rating.objects.filter(rating=3, book=book).count()
     rating_pg_count = Rating.objects.filter(rating=4, book=book).count()
     rating_ur_count = Rating.objects.filter(rating=5, book=book).count()
-    rating_average = rating_total_count / 5
+    rating_average =  rating_total_count 
     
+    # Comment form
     if request.method == "POST":
         comment_form = CommentForm(data=request.POST)
         if comment_form.is_valid():
@@ -80,6 +82,23 @@ def book_details(request, slug):
             
     comment_form = CommentForm()
     
+    # Rating form
+    if request.method == "POST":
+        rating_form = RatingForm(data=request.POST)
+        if rating_form.is_valid():
+            rating = rating_form.save(commit=False)
+            rating.user = request.user
+            rating.book = book
+            rating.save()
+            messages.add_message(
+                request, messages.SUCCESS,
+                'Rating submitted.'
+            )
+            # Redirects user to current page to avoid repetitive submissions
+            return HttpResponseRedirect(reverse('book_details', args=[slug]))
+        
+    rating_form = RatingForm()
+    
     return render(
         request,
         "books/book_details.html",
@@ -88,6 +107,8 @@ def book_details(request, slug):
             "comments": comments,
             "comment_count": comment_count,
             "comment_form": comment_form,
+            "ratings": ratings,
+            "rating_form": rating_form,
             "rating_total_count": rating_total_count,
             "rating_wot_count": rating_wot_count,
             "rating_ng_count": rating_ng_count,
@@ -114,7 +135,9 @@ def book_submission(request):
     """
     
     if request.method == "POST":
+        
         book_form = SubmitBookForm(data=request.POST)
+        
         if book_form.is_valid():
             book = book_form.save(commit=False)
             book.added_by = request.user
@@ -155,4 +178,28 @@ def comment_edit(request, slug, comment_id):
         else:
             messages.add_message(request, messages.ERROR, 'Error updating comment!')
 
+    return HttpResponseRedirect(reverse('book_details', args=[slug]))
+
+
+def rating_edit(request, slug, rating_id):
+    """
+    View to edit submitted rating
+    Prevents user from submitting multiple ratings on one book.
+    """
+    
+    if request.method == "POST":
+        
+        queryset = Book.objects.filter(approved=1)
+        book = get_object_or_404(queryset, slug=slug)
+        rating = get_object_or_404(Rating, pk=rating_id)
+        rating_form = RatingForm(data=request.POST, instance=rating)
+        
+        if rating_form.is_valid() and rating.user == request.user:
+            rating = rating_form.save(commit=False)
+            rating.book = book
+            rating.save()
+            messages.add_message(request, messages.SUCCESS, 'Rating updated!')
+        else:
+            messages.add_message(request, messages.ERROR, 'Error updating rating!')
+            
     return HttpResponseRedirect(reverse('book_details', args=[slug]))

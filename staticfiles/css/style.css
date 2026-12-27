@@ -159,6 +159,17 @@ body {
     border: 1px solid darkred;
 }
 
+/* Rating styles */
+
+.btn-rating {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+}
+
+.btn-rating:hover {
+    border: 1px solid #000000;
+}
+
 /* Login page styles */
 
 .form-control {

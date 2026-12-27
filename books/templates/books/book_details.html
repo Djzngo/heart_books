@@ -44,6 +44,7 @@
                 {% endif %}
             </div>
         </div>
+        <!-- Ratings -->
         <div class="row justify-content-evenly mt-5 mb-5">
             <!-- Count for ratings -->
             <div class="col-lg-4 text-start">
@@ -99,6 +100,27 @@
                     <i class="fa-solid fa-slash"></i>
                     {{ rating_average }}
                 </strong>
+                <!-- Rating submission shows if user hasn't submitted rating -->
+                {% if ratings.user == user and ratings.rating >= 1 %}
+                    <form id="ratingUpdateForm" method="POST" class="mt-2">
+                        {{ rating_form | crispy }} {% csrf_token %}
+                        <button id="updateRating" type="submit" class="btn btn-rating mt-4" rating_id={{ratings.id}}>
+                            Update
+                        </button>
+                    </form>
+                    <div>
+                        <p>Your current rating: {{ ratings.rating }}</p>
+                    </div>
+                {% elif user.is_authenticated %}
+                    <form id="ratingForm" method="POST" class="mt-2">
+                        {{ rating_form }} {% csrf_token %}
+                        <button id="ratingButton" type="submit" class="btn btn-rating mt-4">
+                            Submit
+                        </button>
+                    </form>
+                {% else %}
+                    <p class="mt-3">Log in/Register <a href="{{ login_url }}" aria-label="login/register link">here</a> to leave a rating</p>
+                {% endif %}
             </div>
             <!-- Count for comments -->
             <div class="col-lg-4 text-start">
@@ -109,7 +131,7 @@
                 </strong>
                 <hr/>
                 <!-- Create comment form -->
-                <button id="btnPostCollapse" class="btn btn-black mt-4" type="button" data-bs-toggle="collapse" data-bs-target="#commentSection">
+                <button id="btnPostCollapse" class="btn btn-black mt-4 mb-4" type="button" data-bs-toggle="collapse" data-bs-target="#commentSection">
                     Post a Comment <i class="fa-solid fa-square-plus"></i>
                 </button>
                 <div class="card-body collapse" id="commentSection">
@@ -126,7 +148,7 @@
                     <p>Log in/Register <a href="{{ login_url }}" aria-label="login/register link">here</a> to leave a comment</p>
                     {% endif %}
                 </div>
-                <!-- Displaying omments -->
+                <!-- Displaying comments -->
                 <div class="card-body">
                     <!-- Loops through comments table for approved comments to display -->
                     {% for comment in comments %}
@@ -140,7 +162,7 @@
                             {{ comment.body | linebreaks}}
                         </div>
                         <div>
-                            <span>{{ comment.created_on }} <i class="fa-solid fa-calendar-days"></i></span>
+                            <span>{{ comment.updated_on }} <i class="fa-solid fa-calendar-days"></i></span>
                         </div>
                         <hr>
                         {% if not comment.approved and comment.user == user %}
@@ -166,6 +188,7 @@
 
 {% block extras %}
     <script src="{% static 'js/comments.js' %}"></script>
+    <script src="{% static 'js/ratings.js' %}"></script>
 {% endblock extras %}
     
     

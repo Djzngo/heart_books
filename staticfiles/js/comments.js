@@ -14,9 +14,8 @@ const btnPostCollapse = document.getElementById("btnPostCollapse");
 
 for (let button of editButtons) {
   button.addEventListener("click", (e) => {
-    // Scrolls comment box into view, and applies show class to collapsed comment section
     commentSection.classList.add("show");
-    btnPostCollapse.scrollIntoView({ behavior: "smooth", block: "start" });
+    btnPostCollapse.scrollIntoView({ behavior: "smooth", block: "start" }); // Scrolls comment box into view, and applies show class to collapsed comment section
     let commentId = e.target.getAttribute("comment_id");
     let commentContent = document.getElementById(
       `comment${commentId}`,

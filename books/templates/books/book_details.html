@@ -6,6 +6,9 @@
 
 {% url 'account_login' as login_url %}
 
+<!-- Title tag -->
+{% block title %} {{book.title}} {% endblock %}
+
 
 {% block content %}
     <div id="bookView" class="container-fluid">
@@ -102,23 +105,27 @@
                 </strong>
                 <br>
                 <!-- Rating submission shows if user hasn't submitted rating -->
-                {% if ratings.user == user and ratings.book == book.slug %}
-                    <form id="ratingUpdateForm" method="POST" class="mt-2">
-                        {{ rating_form | crispy }} {% csrf_token %}
-                        <button id="updateRating" type="submit" class="btn btn-rating mt-4" rating_id={{ratings.id}}>
-                            Update
-                        </button>
-                    </form>
-                    <div>
-                        <p>Your current rating: {{ ratings.rating }}</p>
-                    </div>
-                {% elif user.is_authenticated and rating.user == true %}
-                    <form id="ratingForm" method="POST" class="mt-2">
-                        {{ rating_form }} {% csrf_token %}
-                        <button id="ratingButton" type="submit" class="btn btn-rating mt-4">
-                            Submit
-                        </button>
-                    </form>
+                {% if user.is_authenticated %}
+                    {% for rating in ratings|slice:"1" %}
+                        {% if rating.user == user %}
+                            <form id="ratingUpdateForm" method="POST" class="mt-2">
+                                {{ rating_form | crispy }} {% csrf_token %}
+                                <button id="updateRating" type="submit" class="btn btn-rating mt-4" rating_id={{rating.id}}>
+                                    Update
+                                </button>
+                            </form>
+                            <div>
+                                <p class="mt-3">Your current rating: {{ rating.rating }}</p>
+                            </div>
+                        {% elif not rating.user == user %}
+                            <form id="ratingForm" method="POST" class="mt-2">
+                                {{ rating_form | crispy }} {% csrf_token %}
+                                <button id="ratingButton" type="submit" class="btn btn-rating mt-4">
+                                    Submit
+                                </button>
+                            </form>
+                        {% endif %}
+                    {% endfor %}
                 {% else %}
                     <p class="mt-3">Log in/Register <a href="{{ login_url }}" aria-label="login/register link">here</a> to leave a rating</p>
                 {% endif %}

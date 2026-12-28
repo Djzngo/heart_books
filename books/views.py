@@ -56,7 +56,7 @@ def book_details(request, slug):
     comment_count = book.comments.filter(approved=True).count()
     
     #Rating counter
-    ratings = Rating.objects.all()
+    ratings = Rating.objects.filter(book=book.id)
     total_raters = Rating.objects.filter(book=book.id).count()
     rating_one_count = Rating.objects.filter(rating=1, book=book).count()
     rating_two_count = Rating.objects.filter(rating=2, book=book).count()

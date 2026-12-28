@@ -56,14 +56,19 @@ def book_details(request, slug):
     comment_count = book.comments.filter(approved=True).count()
     
     #Rating counter
-    ratings = Rating.objects.all().order_by("-rated_on").first()
-    rating_total_count = Rating.objects.filter(book=book).count()
-    rating_wot_count = Rating.objects.filter(rating=1, book=book).count()
-    rating_ng_count = Rating.objects.filter(rating=2, book=book).count()
-    rating_mid_count = Rating.objects.filter(rating=3, book=book).count()
-    rating_pg_count = Rating.objects.filter(rating=4, book=book).count()
-    rating_ur_count = Rating.objects.filter(rating=5, book=book).count()
-    rating_average =  rating_total_count 
+    ratings = Rating.objects.all()
+    total_raters = Rating.objects.filter(book=book.id).count()
+    rating_one_count = Rating.objects.filter(rating=1, book=book).count()
+    rating_two_count = Rating.objects.filter(rating=2, book=book).count()
+    rating_three_count = Rating.objects.filter(rating=3, book=book).count()
+    rating_four_count = Rating.objects.filter(rating=4, book=book).count()
+    rating_five_count = Rating.objects.filter(rating=5, book=book).count()
+    total_rating = (rating_one_count * 1) + (rating_two_count * 2) + (rating_three_count * 3) + (rating_four_count * 4) + (rating_five_count * 5)
+    if total_rating == 0:
+        average_rating = None
+    else:
+        average_rating = round(total_rating / total_raters, 2)
+    
     
     # Comment form
     if request.method == "POST":
@@ -109,13 +114,13 @@ def book_details(request, slug):
             "comment_form": comment_form,
             "ratings": ratings,
             "rating_form": rating_form,
-            "rating_total_count": rating_total_count,
-            "rating_wot_count": rating_wot_count,
-            "rating_ng_count": rating_ng_count,
-            "rating_mid_count": rating_mid_count,
-            "rating_pg_count": rating_pg_count,
-            "rating_ur_count": rating_ur_count,
-            "rating_average": rating_average,
+            "rating_one_count": rating_one_count,
+            "rating_two_count": rating_two_count,
+            "rating_three_count": rating_three_count,
+            "rating_four_count": rating_four_count,
+            "rating_five_count": rating_five_count,
+            "total_raters": total_raters,
+            "average_rating": average_rating,
         },
     )
     

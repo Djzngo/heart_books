@@ -6,6 +6,7 @@
 {% url 'home' as home_url %}
 {% url 'library' as library_url %}
 {% url 'submit' as submit_url %}
+{% url 'search_result' as search_url %}
 
 <!-- Login URLs -->
 {% url 'account_login' as login_url %}
@@ -48,63 +49,53 @@
                 <span class="fa-solid fa-bars-staggered"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                    <a class="nav-link {% if request.path == home_url %}active{% endif %}" aria-current="{% if request.path == home_url %}page{% endif %}" href="{% url 'home' %}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                    <a class="nav-link {% if request.path == library_url %}active{% endif %}" href="{% url 'library' %}" aria-current="{% if request.path == library_url %}page{% endif %}">Library</a>
-                    </li>
-                    <!-- If user is signed in logout button shows. Else Login/Register buttons show -->
-                    {% if user.is_authenticated %}
-                    <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Account
-                    </a>
-                    <ul class="dropdown-menu">
-                        <!-- When logged in, displays username -->
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link user-text active" style="text-transform: uppercase; font-size: 12px;">
-                                Logged in as:
-                                {% if user.is_authenticated %}
-                                    {{ user }}
-                                {% else %}
-                                    Visitor
-                                {% endif %}
-                            </a>
+                        <a class="nav-link {% if request.path == home_url %}active{% endif %}" aria-current="{% if request.path == home_url %}page{% endif %}" href="{% url 'home' %}">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if request.path == submit_url %}active{% endif %}" aria-current="{% if request.path == submit_url %}page{% endif %}" href="{{ submit_url }}">Submit a Book</a>
+                        <a class="nav-link {% if request.path == library_url %}active{% endif %}" href="{% url 'library' %}" aria-current="{% if request.path == library_url %}page{% endif %}">Library</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.path == logout_url %}active{% endif %}" aria-current="{% if request.path == account_logout %}page{% endif %}" href="{% url 'account_logout' %}">Logout</a>
-                        </li>
-                    </ul>
-                    </li>
-                    {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.path == signup_url %}active{% endif %}" aria-current="{% if request.path == account_signup %}page{% endif %}"
-                            href="{% url 'account_signup' %}">Register</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.path == login_url %}active{% endif %}" aria-current="{% if request.path == account_login %}page{% endif %}" href="{% url 'account_login' %}">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link user-text active" style="text-transform: uppercase; font-size: 12px;">
-                            Logged in as:
-                            {% if user.is_authenticated %}
-                                {{ user }}
-                            {% else %}
-                                Visitor
-                            {% endif %}
+                        <!-- If user is signed in logout button shows. Else Login/Register buttons show -->
+                        {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Account
                         </a>
-                    </li>
-                    {% endif %}
-                </ul>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-                    <button class="btn btn-black" type="submit">Search</button>
-                </form>
+                        <ul class="dropdown-menu">
+                            <!-- When logged in, displays username -->
+                            <li class="nav-item">
+                                <a class="nav-link user-text active" style="text-transform: uppercase; font-size: 12px;">
+                                    Logged in as:
+                                    {% if user.is_authenticated %}
+                                        {{ user }}
+                                    {% else %}
+                                        Guest
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.path == submit_url %}active{% endif %}" aria-current="{% if request.path == submit_url %}page{% endif %}" href="{{ submit_url }}">Submit a Book</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if request.path == logout_url %}active{% endif %}" aria-current="{% if request.path == account_logout %}page{% endif %}" href="{% url 'account_logout' %}">Logout</a>
+                            </li>
+                        </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == signup_url %}active{% endif %}" aria-current="{% if request.path == account_signup %}page{% endif %}"
+                                href="{% url 'account_signup' %}">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == login_url %}active{% endif %}" aria-current="{% if request.path == account_login %}page{% endif %}" href="{% url 'account_login' %}">Login</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    <form action="{{ search_url }}" method="GET" class="d-flex">
+                        <input class="form-control me-2" type="text" placeholder="Search" aria-label="search textbox" name="q"/>
+                        <button class="btn btn-black" type="submit" aria-label="search button">Search</button>
+                    </form>
                 </div>
             </div>
         </nav>

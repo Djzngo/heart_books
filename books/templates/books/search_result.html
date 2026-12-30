@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+<!-- Title tag -->
+{% block title %} Search Result {% endblock title %}
+
+{% block content %}
+    
+    <div class="container-fluid">
+        <div class="row text-center mt-3">
+            <h1>Search Result - "{{ search }}"</h1>
+        </div>
+        <div class="row justify-content-center text-center">
+        {% for queries in query %}
+        <div class="col-6 col-lg-3 book-list-card">
+            <p>{{ queries.title }}</p>
+            <p>{{ queries.author }}</p>
+            <a href="{% url 'book_details' queries.slug %}">
+                {% if "placeholder" in queries.image.url %}
+                <img 
+                alt="book-cover-{{ queries.title }}"
+                src="{% static 'images/default.webp' %}"
+                class="book-list-link"
+                />    
+                {% else %}
+                <img 
+                alt="book-cover-{{ queries.title }}"
+                src="{{ queries.image.url }}"
+                class="book-list-link"
+                />
+                {% endif %}
+            </a>
+            <p class="mt-2">Published | {{ queries.published }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+        
+{% endblock %}

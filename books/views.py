@@ -2,6 +2,8 @@ from django.shortcuts import render, get_object_or_404, reverse
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from django.views import generic
+from django.db.models import Q
+from django.contrib.postgres.search import SearchVector, SearchQuery
 from .models import Book, Comment, Rating
 from .forms import CommentForm, RatingForm, SubmitBookForm
 
@@ -13,7 +15,29 @@ class BookList(generic.ListView):
     template_name = "books/books_list.html"
     paginate_by = 10
     
+
+def search_result(request):
     
+    query = request.GET.get('q')
+    # book = Book.objects.annotate(
+    #     search=SearchVector('title', 'author')
+    #     ).filter(
+    #         search=SearchQuery(query)
+    #     )
+    
+    book = Book.objects.filter(
+        Q(title__icontains=query) | Q(author__icontains=query)
+    )
+    
+    return render(
+        request,
+        "books/search_result.html",
+        {
+            "query": book,
+            "search": query,
+        }
+    )
+
 def book_of_the_day(request):
     """
     Display latest book approved :model: `books.Book`

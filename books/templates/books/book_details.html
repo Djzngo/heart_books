@@ -179,23 +179,37 @@
                         
                         {% if user.is_authenticated and comment.user == user %}
                             <button class="btn btn-edit" comment_id="{{ comment.id }}">
-                                Edit
+                                <i class="fa-solid fa-pen-to-square"></i>
                             </button>
                             <button class="btn btn-delete" comment_id="{{ comment.id }}">
-                                Delete
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         {% endif %}
                             
                     {% endfor %}
                 </div>
                 <!-- Delete comment modal -->
+                <div class="modal fade" tabindex="-1" id="deleteModal" aria-label="delete modal">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <p>Are you sure you want to delete this comment?</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 {% endblock content %}
 
 {% block extras %}
-    <script src="{% static 'js/comments.js' %}"></script>
+    <script src="{% static 'js/edit_comments.js' %}"></script>
+    <script src="{% static 'js/delete_comments.js' %}"></script>
     <script src="{% static 'js/ratings.js' %}"></script>
 {% endblock extras %}
     

@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
+from decouple import config
 if os.path.isfile('env.py'):
     import env
 
@@ -25,10 +26,10 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '3a0e4b70392977753dc97d3d7ba983c5da788a031956e57e810f1edb22fda254'
+SECRET_KEY = config('SECRET_KEY', default='e4dcf9c5ea488d783c0d467ca0a7baaec6119c3190054deb8966a169e9cd62db')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['.herokuapp.com', '127.0.0.1']
 

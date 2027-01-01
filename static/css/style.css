@@ -156,7 +156,8 @@ body {
 }
 
 .btn-delete:hover {
-    border: 1px solid darkred;
+    border: 2px solid darkred;
+    color: black;
 }
 
 /* Rating styles */

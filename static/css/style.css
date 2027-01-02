@@ -160,6 +160,11 @@ body {
     color: black;
 }
 
+.btn-delete-confirm {
+    background-color: darkred;
+    color: white;
+}
+
 /* Rating styles */
 
 .btn-rating {

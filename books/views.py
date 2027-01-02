@@ -204,7 +204,7 @@ def comment_edit(request, slug, comment_id):
             comment.book = book
             comment.approved = False
             comment.save()
-            messages.add_message(request, messages.SUCCESS, 'Comment Updated!')
+            messages.add_message(request, messages.SUCCESS, 'Comment: ' + str(comment_id) + ' has been updated.')
         else:
             messages.add_message(request, messages.ERROR, 'Error updating comment!')
 
@@ -222,9 +222,9 @@ def comment_delete(request, slug, comment_id):
     if comment.user == request.user:
         comment.book = book
         comment.delete()
-        messages.add_message(request, messages.SUCCESS, 'Comment deleted!')
+        messages.add_message(request, messages.SUCCESS, 'Selected comment: ' + str(comment_id) + ' has been deleted.')
     else:
-        messages.add_message(request, messages.ERROR, 'You can only delete your own comments!')
+        messages.add_message(request, messages.ERROR, 'You can only delete your own comments.')
 
     return HttpResponseRedirect(reverse('book_details', args=[slug]))
 

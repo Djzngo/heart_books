@@ -27,16 +27,6 @@
                 </button>
             </form>    
         </div>
-        <div class="col-12 mt-3">
-            <!-- Confirmation message on submission -->
-            {% if messages %}
-                <ul class="messages">
-                    {% for message in messages %}
-                    <li {% if message.tags %} class="errorlist" {% endif %}>{{ message }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %} 
-        </div>
         {% else %}
         <a href="{{ login_url }}">Log in to submit a book</a>
         {% endif %}
